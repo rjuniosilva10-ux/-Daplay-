@@ -733,15 +733,86 @@ html[data-theme="light"] .hero-live-dot{background:#c35343;box-shadow:0 0 10px r
 html[data-theme="light"] .hero-secondary{background:#fffdf8;color:#382a3c;border:1px solid #cdb9ad}
 html[data-theme="light"] .hero-secondary:hover{background:#fff;color:#2b2033;border-color:#a98f9f}
 html[data-theme="light"] .hero-caption{background:#3a2a42;color:#fff7ec;border:1px solid rgba(255,255,255,.16)}html[data-theme="light"] .hero-caption span{color:#ffd27b}
+html[data-theme="light"] .sidebar .brand-icon{background:transparent;box-shadow:none;color:transparent}.brand-icon svg{width:37px;height:37px;display:block}.topbar-logo{color:#302237}html[data-theme="dark"] .topbar-logo{color:#fff4e9}
+/* Logotipo ampliado sem perder nitidez */.topbar-logo{height:42px}.topbar-logo svg{height:40px;width:auto}@media(max-width:980px){.topbar-logo{height:36px}.topbar-logo svg{height:34px;width:auto}}
+/* Símbolo musical personalizado pela inicial do perfil */
+.profile-initial-mark{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 34% 27%,#fffdf8 0 13%,#fff3df 14% 100%);color:#39263f;font-family:'Space Grotesk',Arial,sans-serif;font-size:22px;font-weight:900;line-height:1;letter-spacing:-.08em;text-indent:-.06em;border:1px solid rgba(255,255,255,.82);box-shadow:0 3px 10px rgba(32,20,38,.28),inset 0 -2px 4px rgba(57,38,63,.12)}
+.profile-initial-mark:before{content:'';position:absolute;inset:-4px;border:1px solid rgba(255,247,235,.66);border-radius:50%;transform:rotate(-18deg) scaleX(.82)}
+.profile-initial-mark:after{content:'✦';position:absolute;right:-5px;top:-5px;display:grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#39263f;color:#ffd36f;font:900 8px/1 Arial,sans-serif;box-shadow:0 1px 4px rgba(20,12,25,.3)}
+.np-cover .profile-initial-mark{width:32px;height:32px;font-size:23px}
+.empty-icon .profile-initial-mark{width:34px;height:34px;font-size:24px}
+/* Animação viva da inicial enquanto a faixa está tocando */
+@keyframes profileBeat{0%,100%{transform:scale(1);box-shadow:0 3px 10px rgba(32,20,38,.28),inset 0 -2px 4px rgba(57,38,63,.12)}50%{transform:scale(1.09);box-shadow:0 0 16px rgba(255,211,111,.72),inset 0 -2px 4px rgba(57,38,63,.12)}}
+@keyframes profileOrbit{to{transform:rotate(342deg) scaleX(.82)}}
+@keyframes profileSpark{0%,100%{transform:scale(.82) rotate(0);filter:brightness(1)}50%{transform:scale(1.18) rotate(45deg);filter:brightness(1.35)}}
+@keyframes profileWave{0%,100%{height:3px}50%{height:9px}}
+@keyframes profileCoverGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,211,111,0),0 5px 13px rgba(24,14,30,.16)}50%{box-shadow:0 0 0 4px rgba(255,211,111,.16),0 0 20px rgba(255,211,111,.38)}}
+.profile-initial-letter{position:relative;z-index:1;transform:translateY(-2px)}
+.profile-wave{position:absolute;z-index:2;left:50%;bottom:3px;display:flex;align-items:flex-end;gap:1.5px;height:9px;transform:translateX(-50%);opacity:0;transition:opacity .2s}
+.profile-wave i{display:block;width:2px;height:3px;border-radius:2px;background:#b37a19;box-shadow:0 0 3px rgba(255,211,111,.7)}
+.profile-initial-mark.is-playing{animation:profileBeat 1.25s ease-in-out infinite}
+.profile-initial-mark.is-playing:before{animation:profileOrbit 2.8s linear infinite}
+.profile-initial-mark.is-playing:after{animation:profileSpark 1s ease-in-out infinite}
+.profile-initial-mark.is-playing .profile-wave{opacity:1}
+.profile-initial-mark.is-playing .profile-wave i:nth-child(1){animation:profileWave .62s ease-in-out infinite}
+.profile-initial-mark.is-playing .profile-wave i:nth-child(2){animation:profileWave .48s ease-in-out -.18s infinite}
+.profile-initial-mark.is-playing .profile-wave i:nth-child(3){animation:profileWave .7s ease-in-out -.32s infinite}
+.song-cover.is-playing,.np-cover.is-playing{animation:profileCoverGlow 2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.profile-initial-mark.is-playing,.profile-initial-mark.is-playing:before,.profile-initial-mark.is-playing:after,.profile-initial-mark.is-playing .profile-wave i,.song-cover.is-playing,.np-cover.is-playing{animation:none!important}.profile-initial-mark.is-playing .profile-wave i{height:5px}}
+/* Camada independente de autorização do Daplay */
+#accessGate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 15% 15%,rgba(238,104,77,.18),transparent 35%),radial-gradient(ellipse at 85% 85%,rgba(154,105,177,.2),transparent 38%),#17121d;color:#fff7ed;font-family:Inter,Arial,sans-serif}
+#accessGate[hidden]{display:none}#accessGate [hidden]{display:none!important}
+#accessGate *{box-sizing:border-box}
+.access-card{width:min(100%,430px);padding:30px;border:1px solid rgba(255,247,237,.14);border-radius:26px;background:rgba(39,30,46,.94);box-shadow:0 28px 90px rgba(0,0,0,.42);backdrop-filter:blur(18px)}
+.access-brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}.access-brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#ee684d,#f2b84f);color:#34223a;font-size:22px;box-shadow:0 8px 24px rgba(238,104,77,.25)}.access-brand-name{font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;font-weight:700;letter-spacing:-.04em}.access-brand-sub{margin-top:2px;color:#d6c8d7;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.access-kicker{color:#ffd18b;font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}.access-card h1{margin:9px 0 9px;font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(27px,7vw,36px);line-height:1.05;letter-spacing:-.055em}.access-copy{margin:0 0 22px;color:#ddd2df;font-size:14px;line-height:1.55}.access-field{display:grid;gap:7px;margin:13px 0}.access-field label{color:#eee3ed;font-size:12px;font-weight:600}.access-field input{width:100%;height:46px;padding:0 13px;border:1px solid rgba(255,247,237,.16);border-radius:12px;outline:none;background:#211a27;color:#fffaf5;font:inherit;font-size:14px}.access-field input:focus{border-color:#f2b84f;box-shadow:0 0 0 3px rgba(242,184,79,.13)}.access-actions{display:grid;gap:9px;margin-top:19px}.access-button{min-height:46px;padding:11px 15px;border:0;border-radius:12px;background:linear-gradient(110deg,#ee684d,#f2b84f);color:#332438;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.access-button.secondary{border:1px solid rgba(255,247,237,.2);background:rgba(255,247,237,.06);color:#fff7ed}.access-button:disabled{opacity:.55;cursor:wait}.access-status{min-height:38px;margin:17px 0 0;padding:10px 12px;border:1px solid rgba(255,247,237,.12);border-radius:11px;background:rgba(255,255,255,.035);color:#e9dce9;font-size:12px;line-height:1.45;overflow-wrap:anywhere}.access-uid{display:block;margin-top:7px;color:#ffd18b;font-size:10px;user-select:all}.access-foot{margin:14px 0 0;color:#bbaebd;font-size:10px;line-height:1.5;text-align:center}
+@media(max-width:480px){#accessGate{padding:16px}.access-card{padding:24px 20px;border-radius:22px}}
+.access-admin-head{display:flex;align-items:center;justify-content:space-between;margin:3px 0 12px;color:#fff7ed;font-size:14px}.access-refresh{padding:7px 10px;border:1px solid rgba(255,247,237,.2);border-radius:9px;background:rgba(255,247,237,.06);color:#fff7ed;font:inherit;font-size:11px;font-weight:700;cursor:pointer}.access-request-list{display:grid;gap:9px;max-height:38vh;overflow:auto}.access-request{padding:12px;border:1px solid rgba(255,247,237,.13);border-radius:12px;background:rgba(255,255,255,.04)}.access-request-email{font-size:12px;font-weight:700;overflow-wrap:anywhere}.access-request-uid{margin-top:4px;color:#c7b9cc;font-size:9px;overflow-wrap:anywhere;user-select:all}.access-request-state{margin-top:5px;color:#ffd18b;font-size:10px}.access-request-actions{display:flex;gap:7px;margin-top:10px}.access-request-actions button{padding:7px 10px;border:0;border-radius:8px;background:linear-gradient(110deg,#ee684d,#f2b84f);color:#332438;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.access-request-actions button.deny{border:1px solid rgba(255,247,237,.2);background:transparent;color:#fff7ed}.access-empty{padding:18px 10px;border:1px dashed rgba(255,247,237,.2);border-radius:12px;color:#d6c8d7;font-size:12px;text-align:center}
+/* Contraste dos textos do menu e do player no tema claro */
+html[data-theme="light"] .sidebar .brand-name{background:none;color:#382a3d;-webkit-text-fill-color:#382a3d}
+html[data-theme="light"] .sidebar .brand-tag,html[data-theme="light"] .sidebar .nav-label{color:#675767}
+html[data-theme="light"] .sidebar .nav-btn{color:#5d4d5e}
+html[data-theme="light"] .sidebar .nav-btn:hover{color:#39283d}
+html[data-theme="light"] .sidebar .nav-btn.active{color:#743d34}
+html[data-theme="light"] .sidebar .side-foot-name{color:#49394b}
+html[data-theme="light"] .player{color:#49394b}
+html[data-theme="light"] .player .np-title{color:#382a3d}
+html[data-theme="light"] .player .np-sub{color:#665968;opacity:1}
+html[data-theme="light"] .player .icon-btn{color:#594c5d}
+/* Símbolo Daplay com pulso e equalização discreta */
+@keyframes daplayMarkPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 1px rgba(242,184,79,.18))}50%{transform:scale(1.035);filter:drop-shadow(0 0 7px rgba(242,184,79,.6))}}
+@keyframes daplayBars{0%,100%{transform:scaleY(.62);opacity:.8}50%{transform:scaleY(1);opacity:1}}
+.daplay-mark-motion{transform-box:fill-box;transform-origin:center;animation:daplayMarkPulse 2.4s ease-in-out infinite}
+.daplay-mark-bar{transform-box:fill-box;transform-origin:center bottom;animation:daplayBars .82s ease-in-out infinite}
+.daplay-mark-bar-two{animation-delay:-.26s}.daplay-mark-bar-three{animation-delay:-.49s}
+html[data-theme="dark"] .sidebar .brand-icon{background:transparent;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.daplay-mark-motion,.daplay-mark-bar{animation:none!important;filter:none!important;transform:none!important}}
 </style>
 </head>
 <body>
 
+<div id="accessGate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <section class="access-card">
+    <div class="access-brand"><div class="access-brand-mark" aria-hidden="true">♫</div><div><div class="access-brand-name">Daplay</div><div class="access-brand-sub">Louvor &amp; Palavra</div></div></div>
+    <div class="access-kicker">Acesso autorizado</div>
+    <h1 id="accessTitle">Seu louvor espera por você.</h1>
+    <p class="access-copy">Entre com sua conta ou crie uma para pedir autorização ao administrador.</p>
+    <form id="accessForm" novalidate>
+      <div class="access-field"><label for="accessEmail">E-mail</label><input id="accessEmail" type="email" autocomplete="email" required placeholder="voce@exemplo.com"></div>
+      <div class="access-field"><label for="accessPassword">Senha da conta Daplay</label><input id="accessPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Pelo menos 6 caracteres"></div>
+      <div class="access-actions"><button id="accessLogin" class="access-button" type="submit">Entrar</button><button id="accessRegister" class="access-button secondary" type="button">Criar conta e pedir autorização</button><button id="accessLogout" class="access-button secondary" type="button" hidden>Trocar de conta</button></div>
+    </form>
+    <section id="accessAdmin" hidden aria-label="Painel do administrador"><div class="access-admin-head"><strong>Pedidos de acesso</strong><button id="accessRefresh" class="access-refresh" type="button">Atualizar</button></div><div id="accessRequestList" class="access-request-list"></div><div class="access-actions"><button id="accessContinue" class="access-button secondary" type="button">Abrir o Daplay</button></div></section>
+    <div id="accessStatus" class="access-status" role="status" aria-live="polite">Verificando conexão segura…</div>
+    <div id="accessUid" class="access-uid" hidden></div>
+    <p class="access-foot">Sua biblioteca e seus dados continuam neste aparelho. A autorização é conferida pela internet.</p>
+  </section>
+</div>
 <div class="app">
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-icon">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daplay"><defs><linearGradient id="daplaySidebarMark" x1="10%" y1="5%" x2="90%" y2="95%"><stop offset="0" stop-color="#ee684d"/><stop offset=".52" stop-color="#f2b84f"/><stop offset="1" stop-color="#9a69b1"/></linearGradient></defs><g class="daplay-mark-motion"><circle cx="50" cy="50" r="45" fill="#302237" stroke="url(#daplaySidebarMark)" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff8ed" stroke-opacity=".22" stroke-width="1.5"/><rect class="daplay-mark-bar daplay-mark-bar-one" x="31" y="43" width="4" height="15" rx="2" fill="#ffd18b"/><rect class="daplay-mark-bar daplay-mark-bar-two" x="41" y="32" width="4" height="36" rx="2" fill="#ffd18b"/><rect class="daplay-mark-bar daplay-mark-bar-three" x="51" y="39" width="4" height="22" rx="2" fill="#ffd18b"/><path class="daplay-mark-play" d="M62 36a2.5 2.5 0 0 1 3.8-2.1l19 13.3a3.3 3.3 0 0 1 0 5.5l-19 13.3a2.5 2.5 0 0 1-3.8-2.1z" fill="#f4aa70"/></g></svg>
       </div>
       <div>
         <div class="brand-name">Daplay</div>
@@ -778,32 +849,11 @@ html[data-theme="light"] .hero-caption{background:#3a2a42;color:#fff7ec;border:1
       <div class="topbar-title">
         <div class="topbar-brand-row">
           <h1 id="pageTitle" class="topbar-logo" aria-label="Daplay">
-            <svg viewBox="0 0 190 34" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daplay">
-              <defs>
-                <linearGradient id="dpTopGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#ff8067"/>
-                  <stop offset="0.48" stop-color="#ffc66e"/>
-                  <stop offset="1" stop-color="#bd91e8"/>
-                </linearGradient>
-                <filter id="dpTopGlow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="2" result="b"/>
-                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-              </defs>
-              <g transform="translate(1,1)">
-                <circle cx="16" cy="16" r="15.5" fill="url(#dpTopGrad)" opacity="0.16"/>
-                <circle cx="16" cy="16" r="15.5" fill="none" stroke="url(#dpTopGrad)" stroke-width="1.3"/>
-                <rect x="6" y="14" width="2" height="4" rx="1" fill="url(#dpTopGrad)"/>
-                <rect x="10" y="10" width="2" height="12" rx="1" fill="url(#dpTopGrad)"/>
-                <rect x="14" y="7.5" width="2" height="17" rx="1" fill="url(#dpTopGrad)"/>
-                <rect x="18" y="12" width="2" height="8" rx="1" fill="url(#dpTopGrad)"/>
-                <path d="M21.5 9.5 L28 16 L21.5 22.5 Z" fill="url(#dpTopGrad)" filter="url(#dpTopGlow)"/>
-              </g>
-              <text x="42" y="23" font-family="'Space Grotesk',sans-serif" font-size="19" font-weight="700" letter-spacing="-0.6" fill="url(#dpTopGrad)">Daplay</text>
-              <circle cx="132" cy="10" r="1.8" fill="#ff8067"/>
-              <circle cx="140" cy="10" r="1.2" fill="#ffc66e" opacity="0.8"/>
-              <circle cx="146" cy="10" r="0.8" fill="#bd91e8" opacity="0.6"/>
-            </svg>
+            <svg viewBox="0 0 610 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daplay — Louvor, Palavra, Presença">
+  <defs><linearGradient id="daplayInlineMark" x1="10%" y1="5%" x2="90%" y2="95%"><stop offset="0" stop-color="#ee684d"/><stop offset=".52" stop-color="#f2b84f"/><stop offset="1" stop-color="#9a69b1"/></linearGradient></defs>
+  <g class="daplay-mark-motion"><circle cx="75" cy="75" r="58" fill="#302237" stroke="url(#daplayInlineMark)" stroke-width="4"/><circle cx="75" cy="75" r="49" fill="none" stroke="#fff8ed" stroke-opacity=".22" stroke-width="2"/><rect class="daplay-mark-bar daplay-mark-bar-one" x="48" y="62" width="6" height="26" rx="3" fill="#ffd18b"/><rect class="daplay-mark-bar daplay-mark-bar-two" x="62" y="47" width="6" height="56" rx="3" fill="#ffd18b"/><rect class="daplay-mark-bar daplay-mark-bar-three" x="76" y="57" width="6" height="36" rx="3" fill="#ffd18b"/><path class="daplay-mark-play" d="M93 51a3.3 3.3 0 0 1 5-2.8l27 20a4 4 0 0 1 0 6.4l-27 20a3.3 3.3 0 0 1-5-2.8z" fill="#f4aa70"/><circle cx="120" cy="30" r="4" fill="#fff1dc" opacity=".9"/></g>
+  <text x="174" y="91" font-family="'Space Grotesk',Arial,sans-serif" font-size="78" font-weight="700" letter-spacing="-5" fill="currentColor">Daplay</text><path d="M181 108h66" stroke="url(#daplayInlineMark)" stroke-width="4" stroke-linecap="round"/><text x="181" y="133" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3.1" fill="currentColor" opacity=".66">LOUVOR · PALAVRA · PRESENÇA</text>
+</svg>
           </h1>
           <div class="topbar-user" id="topbarUser" title="Perfil">
             <div class="topbar-user-avatar" id="topbarUserAvatar">?</div>
@@ -1109,7 +1159,7 @@ html[data-theme="light"] .hero-caption{background:#3a2a42;color:#fff7ec;border:1
 <div class="player" id="player">
   <div class="np">
     <div class="np-cover" id="npCover">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="daplaySidebarMark" x1="10%" y1="5%" x2="90%" y2="95%"><stop offset="0" stop-color="#ee684d"/><stop offset=".52" stop-color="#f2b84f"/><stop offset="1" stop-color="#9a69b1"/></linearGradient></defs><circle cx="50" cy="50" r="43" fill="url(#daplaySidebarMark)"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff8ed" stroke-opacity=".38"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff8ed" stroke-opacity=".24"/><circle cx="50" cy="50" r="18" fill="#fff7eb"/><path d="M48 42a1.7 1.7 0 0 1 2.6-1.4l13 8a1.7 1.7 0 0 1 0 2.8l-13 8a1.7 1.7 0 0 1-2.6-1.4z" fill="#39263f"/></svg>
     </div>
     <div class="np-info">
       <div class="np-title" id="npTitle">Nada tocando</div>
@@ -1197,7 +1247,7 @@ const ICONS = {
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
   heartFill: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
   trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
-  note: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>',
+  note: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="daplaySidebarMark" x1="10%" y1="5%" x2="90%" y2="95%"><stop offset="0" stop-color="#ee684d"/><stop offset=".52" stop-color="#f2b84f"/><stop offset="1" stop-color="#9a69b1"/></linearGradient></defs><circle cx="50" cy="50" r="43" fill="url(#daplaySidebarMark)"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff8ed" stroke-opacity=".38"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff8ed" stroke-opacity=".24"/><circle cx="50" cy="50" r="18" fill="#fff7eb"/><path d="M48 42a1.7 1.7 0 0 1 2.6-1.4l13 8a1.7 1.7 0 0 1 0 2.8l-13 8a1.7 1.7 0 0 1-2.6-1.4z" fill="#39263f"/></svg>',
   list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
   volOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
   volOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
@@ -1303,6 +1353,8 @@ function updateMediaSessionPosition() {
   } catch (e) {}
 }
 
+const DAPLAY_MEDIA_ARTWORK = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ee684d"/><stop offset=".55" stop-color="#f2b84f"/><stop offset="1" stop-color="#9a69b1"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#302237"/><circle cx="256" cy="256" r="178" fill="url(#g)"/><circle cx="256" cy="256" r="145" fill="none" stroke="#fff8ed" stroke-opacity=".36" stroke-width="8"/><circle cx="256" cy="256" r="112" fill="none" stroke="#fff8ed" stroke-opacity=".24" stroke-width="7"/><circle cx="256" cy="256" r="75" fill="#fff7eb"/><path d="M244 211a10 10 0 0 1 15-8l82 49a10 10 0 0 1 0 17l-82 49a10 10 0 0 1-15-8z" fill="#39263f"/></svg>');
+
 function updateMediaSession() {
   if (!('mediaSession' in navigator)) return;
   const session = navigator.mediaSession;
@@ -1312,7 +1364,7 @@ function updateMediaSession() {
     session.playbackState = 'none';
     return;
   }
-  if (typeof MediaMetadata !== 'undefined') session.metadata = new MediaMetadata({ title: song.name, artist: song.artist || 'Música local', album: 'Daplay' });
+  if (typeof MediaMetadata !== 'undefined') session.metadata = new MediaMetadata({ title: song.name, artist: song.artist || 'Daplay', album: 'Louvor e Palavra', artwork: [{ src: DAPLAY_MEDIA_ARTWORK, sizes: '512x512', type: 'image/svg+xml' }] });
   session.playbackState = audio.paused ? 'paused' : 'playing';
   updateMediaSessionPosition();
 }
@@ -1504,6 +1556,7 @@ function renderPlayer() {
   const isYt = state.currentType === 'youtube' && !!state.currentYtVideoId;
   const playing = !!song && !audio.paused;
   const cover = $('npCover');
+  cover.classList.toggle('is-playing', playing && !isYt);
 
   if (isYt) {
     const yt = getYtByVideoId(state.currentYtVideoId);
@@ -1512,13 +1565,15 @@ function renderPlayer() {
     $('npTitle').textContent = yt ? yt.title : 'Vídeo do YouTube';
     $('npSub').textContent = 'Tocando no YouTube';
   } else if (song) {
+    document.title = song.name + ' · Daplay';
     cover.style.background = coverGradient(song.name);
-    cover.innerHTML = playing ? eqHTML() : ICONS.note;
+    cover.innerHTML = playing && !isYt ? ICONS.note.replace('profile-initial-mark', 'profile-initial-mark is-playing') : ICONS.note;
     $('npTitle').textContent = song.name;
     $('npSub').textContent = 'Faixa local';
   } else {
+    document.title = 'Daplay — Louvor e Palavra';
     cover.style.background = 'var(--surface-2)';
-    cover.innerHTML = ICONS.note;
+    cover.innerHTML = playing && !isYt ? ICONS.note.replace('profile-initial-mark', 'profile-initial-mark is-playing') : ICONS.note;
     $('npTitle').textContent = 'Nada tocando';
     $('npSub').textContent = 'Selecione uma música';
   }
@@ -1543,8 +1598,8 @@ function buildSongRow(song, opts) {
   row.className = 'song-row' + (isCurrent ? ' playing' : '');
   row.dataset.id = song.id;
   row.innerHTML =
-    '<button class="song-cover" data-act="play" style="background:' + coverGradient(song.name) + '">' +
-      (isPlaying ? eqHTML() : ICONS.note) + '<span class="hover-play">' + ICONS.play + '</span>' +
+    '<button class="song-cover' + (isPlaying ? ' is-playing' : '') + '" data-act="play" style="background:' + coverGradient(song.name) + '">' +
+      (isPlaying ? ICONS.note.replace('profile-initial-mark', 'profile-initial-mark is-playing') : ICONS.note) + '<span class="hover-play">' + ICONS.play + '</span>' +
     '</button>' +
     '<div class="song-info"><div class="song-name">' + esc(song.name) + '</div><div class="song-meta">' + fmtTime(song.duration) + (song.size ? ' · ' + fmtSize(song.size) : '') + '</div></div>' +
     '<div class="song-actions">' +
@@ -2201,6 +2256,7 @@ function loadProfile() {
 function updateSideProfile(p) {
   const name = (p.name || '').trim() || 'Visitante';
   const initial = name.charAt(0).toUpperCase();
+  ICONS.note = '<span class="profile-initial-mark" aria-hidden="true"><span class="profile-initial-letter">' + esc(initial) + '</span><span class="profile-wave"><i></i><i></i><i></i></span></span>';
   const sideName = $('sideName'); if (sideName) sideName.textContent = name;
   const sideAvatar = $('sideAvatar'); if (sideAvatar) sideAvatar.textContent = initial;
   const topName = $('topbarUserName'); if (topName) topName.textContent = name;
@@ -2274,6 +2330,7 @@ $('saveProfileBtn').addEventListener('click', () => {
   const p = { name };
   saveJSON(LS_KEYS.profile, p);
   updateSideProfile(p);
+  renderAll(); renderPlayer();
   toast('Perfil salvo.', 'success');
 });
 
@@ -2340,8 +2397,194 @@ renderPlayer();
 updateVolumeUI();
 loadBibleFromStorage();
 </script>
+<script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyB5JlDByNQ1wBXzpPpUQ2ewnIoFpC5ODAg",
+  authDomain: "daplay-fe5bc.firebaseapp.com",
+  projectId: "daplay-fe5bc",
+  storageBucket: "daplay-fe5bc.firebasestorage.app",
+  messagingSenderId: "905649568755",
+  appId: "1:905649568755:web:e4b8c1fcbd7072d9efb086",
+  measurementId: "G-6RP2XGR2LN"
+};
+const ADMIN_UID = 'UNdaIvYi5CfWJJXUjz5WnI6u43x2';
+const statusBox = document.getElementById('accessStatus');
+const gate = document.getElementById('accessGate');
+const uidBox = document.getElementById('accessUid');
+const form = document.getElementById('accessForm');
+const adminPanel = document.getElementById('accessAdmin');
+const requestList = document.getElementById('accessRequestList');
+const refreshButton = document.getElementById('accessRefresh');
+const continueButton = document.getElementById('accessContinue');
+const loginButton = document.getElementById('accessLogin');
+const registerButton = document.getElementById('accessRegister');
+const logoutButton = document.getElementById('accessLogout');
+const emailInput = document.getElementById('accessEmail');
+const passwordInput = document.getElementById('accessPassword');
+const say = (message) => { statusBox.textContent = message; };
+const busy = (value) => { loginButton.disabled = registerButton.disabled = value; };
+const configReady = Object.values(firebaseConfig).every(value => value && !/COLE_AQUI|SEU_PROJETO/.test(value));
+if (!configReady) {
+  say('Falta conectar seu projeto Firebase. Abra COMO-CONFIGURAR-AUTORIZACAO.md e siga os passos para ativar o acesso.');
+} else {
+  try {
+    const [{ initializeApp }, authSdk, dbSdk] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js')
+    ]);
+    const app = initializeApp(firebaseConfig);
+    const auth = authSdk.getAuth(app);
+    const db = dbSdk.getFirestore(app);
+    const { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } = authSdk;
+    const { collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, serverTimestamp, setDoc, updateDoc } = dbSdk;
+    let stopLicenseWatch = null;
+
+    async function loadAdminRequests() {
+      requestList.replaceChildren();
+      const loading = document.createElement('div');
+      loading.className = 'access-empty';
+      loading.textContent = 'Carregando solicitações…';
+      requestList.append(loading);
+      try {
+        const snapshot = await getDocs(collection(db, 'accessRequests'));
+        requestList.replaceChildren();
+        if (snapshot.empty) {
+          const empty = document.createElement('div'); empty.className = 'access-empty'; empty.textContent = 'Ainda não há pedidos de acesso.'; requestList.append(empty);
+          say('Painel do administrador. Ainda não há pedidos de acesso.');
+          return;
+        }
+        snapshot.docs.sort((a,b) => String(a.data().email || '').localeCompare(String(b.data().email || ''), 'pt-BR')).forEach(requestDoc => {
+          const info = requestDoc.data();
+          const card = document.createElement('article'); card.className = 'access-request';
+          const email = document.createElement('div'); email.className = 'access-request-email'; email.textContent = info.email || 'E-mail não informado';
+          const uid = document.createElement('div'); uid.className = 'access-request-uid'; uid.textContent = requestDoc.id;
+          const state = document.createElement('div'); state.className = 'access-request-state'; state.textContent = ({pending:'Aguardando autorização',approved:'Autorizado',rejected:'Recusado',revoked:'Acesso revogado'})[info.status] || 'Pedido recebido';
+          card.append(email, uid, state);
+          const actions = document.createElement('div'); actions.className = 'access-request-actions';
+          if (info.status !== 'approved') {
+            const allow = document.createElement('button'); allow.type = 'button'; allow.textContent = 'Autorizar'; allow.addEventListener('click', () => manageLicense(requestDoc.id, info.email || '', true)); actions.append(allow);
+          } else {
+            const revoke = document.createElement('button'); revoke.type = 'button'; revoke.textContent = 'Revogar acesso'; revoke.className = 'deny'; revoke.addEventListener('click', () => manageLicense(requestDoc.id, info.email || '', false)); actions.append(revoke);
+          }
+          if (info.status === 'pending') {
+            const deny = document.createElement('button'); deny.type = 'button'; deny.textContent = 'Recusar'; deny.className = 'deny'; deny.addEventListener('click', () => rejectRequest(requestDoc.id)); actions.append(deny);
+          }
+          card.append(actions); requestList.append(card);
+        });
+        say('Painel do administrador. Só sua conta pode alterar essas autorizações.');
+      } catch (error) {
+        console.error('Lista de pedidos:', error);
+        requestList.replaceChildren();
+        say(error.code === 'permission-denied' ? 'As regras do Firestore ainda não reconhecem o administrador. Confira o UID nos dois arquivos.' : 'Não foi possível carregar os pedidos. Verifique a internet.');
+      }
+    }
+
+    async function manageLicense(uid, email, allow) {
+      try {
+        if (allow) await setDoc(doc(db, 'licenses', uid), { approved: true, email, approvedAt: serverTimestamp() });
+        else await deleteDoc(doc(db, 'licenses', uid));
+        await updateDoc(doc(db, 'accessRequests', uid), { status: allow ? 'approved' : 'revoked' });
+        say(allow ? 'Acesso autorizado.' : 'Acesso revogado.');
+        await loadAdminRequests();
+      } catch (error) {
+        console.error('Alteração de autorização:', error);
+        say('Não foi possível atualizar. Confira as regras do Firestore e a conexão.');
+      }
+    }
+
+    async function rejectRequest(uid) {
+      try {
+        await updateDoc(doc(db, 'accessRequests', uid), { status: 'rejected' });
+        say('Pedido recusado.');
+        await loadAdminRequests();
+      } catch (error) {
+        console.error('Recusa de pedido:', error);
+        say('Não foi possível recusar. Confira as regras do Firestore e a conexão.');
+      }
+    }
+
+    async function checkAccess(user) {
+      if (stopLicenseWatch) { stopLicenseWatch(); stopLicenseWatch = null; }
+      uidBox.hidden = true;
+      logoutButton.hidden = !user;
+      if (!user) { gate.hidden = false; form.hidden = false; adminPanel.hidden = true; say('Entre ou crie uma conta para solicitar autorização.'); return; }
+      gate.hidden = false;
+      if (ADMIN_UID && user.uid === ADMIN_UID) {
+        form.hidden = true; adminPanel.hidden = false;
+        say('Painel do administrador. Carregando pedidos…');
+        await loadAdminRequests();
+        return;
+      }
+      form.hidden = false; adminPanel.hidden = true;
+      say('Conferindo sua autorização…');
+      try {
+        const requestRef = doc(db, 'accessRequests', user.uid);
+        let requestSnap = await getDoc(requestRef);
+        if (!requestSnap.exists()) {
+          await setDoc(requestRef, { email: user.email || '', requestedAt: serverTimestamp(), status: 'pending' });
+          requestSnap = await getDoc(requestRef);
+        }
+        const requestStatus = requestSnap.exists() ? requestSnap.data().status : 'pending';
+        stopLicenseWatch = onSnapshot(doc(db, 'licenses', user.uid), licenseSnap => {
+          if (licenseSnap.exists() && licenseSnap.data().approved === true) {
+            gate.hidden = true; uidBox.hidden = true; return;
+          }
+          gate.hidden = false;
+          say(requestStatus === 'rejected' ? 'Seu pedido foi recusado pelo administrador.' : 'Sua conta ainda não está autorizada. Aguarde a liberação do administrador.');
+          uidBox.textContent = 'Código da conta para identificação: ' + user.uid;
+          uidBox.hidden = false;
+        }, error => {
+          console.error('Observação da autorização:', error);
+          say('Não foi possível conferir sua autorização. Verifique a internet e as regras do Firestore.');
+        });
+      } catch (error) {
+        console.error('Verificação de autorização:', error);
+        say(error.code === 'permission-denied' ? 'A configuração de segurança do Firebase precisa ser concluída. Confira as regras do Firestore.' : 'Não foi possível conferir agora. Verifique a internet e a configuração do Firebase.');
+      }
+    }
+
+    onAuthStateChanged(auth, user => { checkAccess(user); });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      busy(true); say('Entrando…');
+      try { await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value); }
+      catch (error) {
+        console.error('Entrada Daplay:', error);
+        say(error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found' ? 'E-mail ou senha incorretos. Se ainda não tem conta, toque em “Criar conta”.' : 'Não foi possível entrar. Confira seus dados e a conexão.');
+      } finally { busy(false); }
+    });
+    registerButton.addEventListener('click', async () => {
+      if (!form.reportValidity()) return;
+      busy(true); say('Criando sua conta e enviando o pedido…');
+      try { await createUserWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value); }
+      catch (error) {
+        console.error('Cadastro Daplay:', error);
+        say(error.code === 'auth/email-already-in-use' ? 'Este e-mail já tem conta. Use “Entrar” para pedir ou conferir a autorização.' : error.code === 'auth/weak-password' ? 'Escolha uma senha com pelo menos 6 caracteres.' : 'Não foi possível criar a conta. Confira os dados e a conexão.');
+      } finally { busy(false); }
+    });
+    logoutButton.addEventListener('click', async () => {
+      await signOut(auth);
+      uidBox.hidden = true; passwordInput.value = '';
+      say('Conta desconectada. Entre com outra conta ou solicite autorização.');
+    });
+    refreshButton.addEventListener('click', loadAdminRequests);
+    continueButton.addEventListener('click', () => { gate.hidden = true; });
+  } catch (error) {
+    console.error('Inicialização da autorização:', error);
+    say('Não foi possível carregar a autorização. Verifique a internet e tente novamente.');
+  }
+}
+</script>
 </body>
 </html>
+
+
+
+
+
+
 
 
 
